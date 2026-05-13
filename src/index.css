@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-retro-red: #b22222;
+  --color-retro-red-dark: #8b0000;
+  --color-retro-cream: #f5f5dc;
+  --color-retro-navy: #1a2a44;
+  --color-retro-yellow: #f4d03f;
+}
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.5;
+  color-scheme: light;
+  background-color: #b22222;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #b22222;
+  /* Sunburst Background */
+  background-image: 
+    repeating-conic-gradient(
+      from 0deg,
+      #b22222 0deg 15deg,
+      #8b0000 15deg 30deg
+    );
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+.font-anton { font-family: 'Anton', sans-serif; }
+.font-elite { font-family: 'Special Elite', system-ui; }
+
+.mirror {
+  transform: scaleX(-1);
+}
+
+/* Torn Paper Effect */
+.torn-paper {
+  background: #f5f5dc;
+  position: relative;
+  box-shadow: 5px 5px 0px rgba(0,0,0,0.2);
+  clip-path: polygon(
+    0% 2%, 3% 0%, 7% 2%, 11% 0%, 16% 2%, 20% 0%, 25% 2%, 30% 0%, 36% 2%, 41% 0%, 46% 2%, 52% 0%, 57% 2%, 62% 0%, 67% 2%, 73% 0%, 78% 2%, 84% 0%, 89% 2%, 94% 0%, 98% 2%, 
+    100% 5%, 98% 10%, 100% 16%, 98% 22%, 100% 29%, 98% 35%, 100% 42%, 98% 49%, 100% 56%, 98% 63%, 100% 70%, 98% 78%, 100% 86%, 98% 93%, 100% 100%,
+    95% 98%, 90% 100%, 84% 98%, 78% 100%, 72% 98%, 66% 100%, 60% 98%, 54% 100%, 48% 98%, 42% 100%, 36% 98%, 30% 100%, 24% 98%, 18% 100%, 12% 98%, 6% 100%, 0% 98%,
+    2% 93%, 0% 86%, 2% 78%, 0% 70%, 2% 63%, 0% 56%, 2% 49%, 0% 42%, 2% 35%, 0% 29%, 2% 22%, 0% 16%, 2% 10%, 0% 5%
+  );
+}
+
+.retro-btn {
+  background: #f4d03f;
+  border: 3px solid #1a1a1a;
+  box-shadow: 4px 4px 0px #1a1a1a;
+  color: #1a1a1a;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: all 0.1s active;
+}
+
+.retro-btn:active {
+  box-shadow: 0px 0px 0px #1a1a1a;
+  transform: translate(4px, 4px);
+}
+
+/* Animations */
+@keyframes flash-red {
+  0% { opacity: 0; }
+  50% { opacity: 0.8; background: #ff0000; }
+  100% { opacity: 0; }
+}
+
+.animate-flash-red {
+  animation: flash-red 0.4s ease-out;
+}
