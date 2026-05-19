@@ -4,7 +4,11 @@
 ---
 
 ## 📌 IDENTITAS MAHASISWA
-* **Nama:** Ganes Gemi Putra
+* **Nama**   : Ganes Gemi Putra
+* **NIM**    : 2311104075
+* **Kelas**  : SE-07-02
+* **Dosen**  : ARIF AMRULLOH S.Kom M.Kom
+* **Modul**  : Modul 10 - Analisis Bug Tracking Menggunakan GitHub Issues
 * **Repositori Target:** [ide_photobooth_byganes](https://github.com/GANES2/ide_photobooth_byganes)
 * **URL Repositori:** `https://github.com/GANES2/ide_photobooth_byganes`
 
@@ -52,18 +56,18 @@ Tanpa adanya sistem pencatatan yang baik, laporan bug seringkali hilang atau ter
 
 ### 3.1 Deskripsi Repository Aplikasi
 Repositori yang digunakan untuk praktikum ini adalah repositori pribadi dengan nama **`ide_photobooth_byganes`**.
-* **Teknologi:** ReactJS (React 18), Vite, HTML5 Canvas, React-Webcam, Tailwind CSS (untuk styling komponen UI), Framer Motion (untuk animasi), dan Lucide React (untuk ikon).
+* **Teknologi:** ReactJS (React 18), Vite, HTML5 Canvas, React-Webcam, Tailwind CSS, Framer Motion, dan Lucide React.
 * **Fungsi Aplikasi:** Aplikasi photobooth interaktif berbasis web yang menangkap gambar pengguna melalui kamera laptop/PC, mengolahnya dengan filter retro, memasukkannya ke dalam format layout pilihan (koran, Purwokerto, The 1975, strip), dan mengekspor hasilnya sebagai gambar strip photobooth digital.
 
 ### 3.2 Analisis Bug pada Aplikasi
-Berdasarkan pemeriksaan struktur kode pada repositori `ide_photobooth_byganes` (khususnya berkas `src/App.jsx` dan `src/utils/canvasGenerator.js`), diidentifikasi 3 potensi bug kritis sebagai berikut:
+Berdasarkan pemeriksaan struktur kode dan uji coba pada repositori `ide_photobooth_byganes`, diidentifikasi 3 potensi bug sebagai berikut:
 
 1. **Bug Kamera (Webcam Permission Denied):**
    * *Masalah:* Tidak ada penanganan visual apabila pengguna menolak (*deny*) izin akses kamera. Aplikasi hanya menampilkan layar hitam kosong tanpa memberi pesan instruksi kepada pengguna.
-2. **Bug Suara di Mobile Browser (AudioContext Blocked):**
-   * *Masalah:* Efek suara hitungan mundur (*beep*) dan suara potret (*shutter*) tidak berbunyi di browser iOS Safari / Android Chrome karena adanya kebijakan peramban seluler yang memblokir inisialisasi AudioContext otomatis sebelum ada gestur klik dari pengguna.
-3. **Bug Canvas Generator Freeze (Gambar Peta Purwokerto 404):**
-   * *Masalah:* Saat mencetak layout "Purwokerto", fungsi kanvas mencari berkas `/purwokerto_map.png`. Jika gambar tersebut tidak ada di folder `/public/`, Promise menggantung selamanya tanpa memicu error UI, sehingga aplikasi membeku (*freeze*).
+2. **Bug Kesiapan Kamera (Tombol Aktif Sebelum Kamera Siap):**
+   * *Masalah:* Tombol "START" untuk mengambil foto sudah aktif dan dapat diklik oleh pengguna saat aplikasi baru dimuat, meskipun webcam masih dalam proses inisialisasi (belum siap).
+3. **Bug Tampilan Mobile (Responsivitas Halaman):**
+   * *Masalah:* Tata letak grid antarmuka utama dan elemen torn-paper bergeser atau terpotong pada resolusi layar perangkat seluler dengan lebar di bawah 640px.
 
 ### 3.3 Langkah-langkah Membuat Issue di GitHub
 Langkah-langkah untuk mencatat bug di atas ke dalam GitHub Issues:
@@ -72,7 +76,7 @@ Langkah-langkah untuk mencatat bug di atas ke dalam GitHub Issues:
 3. Klik tombol hijau **"New issue"** di sebelah kanan.
 4. Isi bagian **Title** dengan nama bug yang ringkas namun deskriptif.
 5. Isi bagian **Write** (Deskripsi) menggunakan format standar: Deskripsi, Langkah Reproduksi (*Steps to Reproduce*), Hasil yang Diharapkan (*Expected Result*), dan Hasil Aktual (*Actual Result*).
-6. Di panel kanan (sidebar), klik **Labels** dan pilih label merah bertuliskan **`bug`**.
+6. Di panel kanan (sidebar), kategori bug dapat ditandai dengan label `bug`. Namun, apabila label repository belum dikonfigurasi, kategori bug dituliskan secara manual pada deskripsi issue.
 7. Klik tombol **"Submit new issue"** untuk menerbitkan laporan.
 
 ---
@@ -99,54 +103,43 @@ Berikut adalah rincian teks yang dimasukkan pada form GitHub Issues untuk ketiga
 
   ### ❌ Actual Result
   Aplikasi hanya menampilkan kotak hitam polos (blank screen) tanpa feedback visual apapun.
-
-  ### 🏷️ Label
-  `bug`
   ```
 
-#### 🟢 Issue 2: Efek Suara Tidak Berbunyi di Browser Mobile (AudioContext Blocked)
-* **Title:** `[Bug] Efek Suara (Shutter & Beep) Tidak Berbunyi di Browser Mobile (AudioContext Autoplay Policy)`
+#### 🟢 Issue 2: Tombol Ambil Foto Tetap Aktif Ketika Kamera Belum Siap Digunakan
+* **Title:** `[Bug] Tombol ambil foto tetap aktif ketika kamera belum siap digunakan`
 * **Description:**
   ```markdown
   ### 📝 Deskripsi Bug
-  Efek suara hitungan mundur (beep) dan jepretan (shutter sound) tidak terdengar pada peramban perangkat seluler (seperti Safari di iOS atau Chrome di Android).
+  Saat aplikasi baru saja dimuat, tombol "START" untuk mengambil foto langsung berada dalam status aktif dan dapat diklik oleh pengguna, meskipun komponen Webcam masih memuat (loading) dan kamera belum siap memancarkan gambar.
 
   ### 🧪 Langkah Reproduksi (Steps to Reproduce)
-  1. Akses aplikasi photobooth melalui handphone (iOS/Android).
-  2. Langsung klik tombol "START" tanpa melakukan interaksi lain terlebih dahulu.
-  3. Tunggu hitungan mundur.
+  1. Buka aplikasi photobooth.
+  2. Sebelum gambar preview kamera muncul di layar (saat proses inisialisasi), klik tombol "START".
 
   ### 🎯 Expected Result
-  Suara hitungan mundur berbunyi "beep" dan berbunyi suara shutter saat memotret.
+  Tombol "START" dinonaktifkan (disabled) atau menampilkan teks "Loading Camera..." hingga webcam benar-benar siap memotret.
 
   ### ❌ Actual Result
-  Sesi foto berjalan normal namun suara tidak terdengar sama sekali. Di konsol muncul peringatan:
-  "The AudioContext was not allowed to start. It must be resumed after a user gesture on the page."
-
-  ### 🏷️ Label
-  `bug`
+  Sesi hitungan mundur dimulai meskipun kamera belum memancarkan gambar, sehingga menghasilkan gambar capture kosong/hitam.
   ```
 
-#### 🟢 Issue 3: Canvas Freeze Saat Menggunakan Layout Purwokerto (purwokerto_map.png 404 Error)
-* **Title:** `[Bug] Canvas Freeze Saat Menggunakan Layout Purwokerto (purwokerto_map.png 404 Error)`
+#### 🟢 Issue 3: Tampilan Aplikasi Photobooth Tidak Responsif Pada Layar Mobile
+* **Title:** `[Bug] Tampilan aplikasi photobooth tidak responsif pada layar mobile`
 * **Description:**
   ```markdown
   ### 📝 Deskripsi Bug
-  Ketika pengguna memilih layout "Purwokerto" dan menekan tombol cetak, proses konversi kanvas macet dan UI membeku (tidak menghasilkan gambar cetak).
+  Tata letak (layout) grid utama dan dekorasi torn-paper mengalami pergeseran bentuk (*layout shift*) dan terpotong pada resolusi layar perangkat seluler di bawah 640px.
 
   ### 🧪 Langkah Reproduksi (Steps to Reproduce)
-  1. Jalankan aplikasi secara lokal.
-  2. Pilih menu layout "Purwokerto" di sidebar.
-  3. Klik tombol "START" untuk memulai sesi pemotretan hingga selesai.
+  1. Jalankan aplikasi photobooth.
+  2. Klik kanan -> Inspect Element pada browser.
+  3. Ubah resolusi tampilan ke mode mobile (misalnya: iPhone 12 Pro dengan lebar 390px).
 
   ### 🎯 Expected Result
-  Proses kanvas selesai dan menghasilkan gambar photobooth (baik dengan peta terlampir maupun menggunakan gambar kosong sebagai cadangan).
+  Antarmuka beradaptasi secara dinamis (responsif) menggunakan kolom vertikal tunggal yang proporsional.
 
   ### ❌ Actual Result
-  Aplikasi mengalami freeze setelah pemotretan selesai karena error 404 saat memuat aset `/purwokerto_map.png` yang menggantung Promise pemrosesan kanvas selamanya.
-
-  ### 🏷️ Label
-  `bug`
+  Tampilan sidebar menumpuk dan tombol aksi terpotong di bagian bawah halaman.
   ```
 
 ---
@@ -156,37 +149,49 @@ Berikut adalah rincian teks yang dimasukkan pada form GitHub Issues untuk ketiga
 ### 4.1 Daftar Issue yang Berhasil Dibuat
 Berikut adalah rangkuman daftar tiket masalah (Issues) yang telah didaftarkan pada repositori GitHub:
 
-| No. Issue | Judul Bug | Prioritas | Status | Assignee |
+| No. Issue | Judul Bug | Kategori / Label | Status | Assignee |
 | :---: | :--- | :---: | :---: | :---: |
-| **#1** | Layar Hitam Tanpa Feedback Saat Izin Kamera Ditolak | Tinggi | **Open** | `@GANES2` |
-| **#2** | Efek Suara Tidak Berbunyi di Browser Mobile | Rendah | **Open** | `@GANES2` |
-| **#3** | Canvas Freeze Saat Menggunakan Layout Purwokerto | Tinggi | **Open** | `@GANES2` |
+| **#1** | [Bug] Layar Hitam Tanpa Feedback Saat Izin Kamera Ditolak | Belum ditentukan | **Open** | Belum ditentukan |
+| **#2** | [Bug] Tombol ambil foto tetap aktif ketika kamera belum siap digunakan | Belum ditentukan | **Open** | Belum ditentukan |
+| **#3** | [Bug] Tampilan aplikasi photobooth tidak responsif pada layar mobile | Belum ditentukan | **Open** | Belum ditentukan |
+
+*Catatan: Kategori bug dituliskan pada deskripsi issue karena label repository belum dikonfigurasi pada pengaturan GitHub, serta bagian Assignee diatur ke 'Belum ditentukan' (No one) karena belum dilakukan penetapan developer secara formal.*
 
 ### 4.2 Analisis Bug & Dampaknya pada Pengalaman Pengguna (UX)
-1. **Bug Layar Hitam (Webcam Denied):** Bug ini berkategori **kritis** karena menghalangi fungsi inti aplikasi. Pengguna awam akan mengira aplikasi rusak tanpa tahu bahwa penyebabnya adalah masalah izin kamera.
-2. **Bug Suara Mobile Browser:** Bug ini berkategori **minor**. Aplikasi masih dapat digunakan untuk berfoto, namun hilangnya efek suara mengurangi nuansa retro/interaktif yang menjadi keunggulan aplikasi.
-3. **Bug Canvas Freeze:** Bug ini berkategori **mayor/tinggi**. Kegagalan memuat satu aset gambar (`purwokerto_map.png`) tidak seharusnya menghentikan seluruh proses *canvas generation*. Akibat bug ini, pengguna tidak bisa menyimpan hasil photobooth mereka saat memilih layout Purwokerto.
+1. **Bug Layar Hitam (Webcam Denied):** Bug ini berkategori **kritis** karena menghalangi fungsi inti aplikasi. Pengguna awam akan mengira aplikasi rusak tanpa tahu bahwa penyebabnya adalah masalah izin kamera browser.
+2. **Bug Kesiapan Kamera:** Bug ini berkategori **sedang**. Mengakibatkan eror fungsionalitas di mana alur hitungan mundur berjalan tanpa gambar masukan, menghasilkan gambar strip yang rusak.
+3. **Bug Tampilan Mobile:** Bug ini berkategori **minor**. Masalah ini mengganggu keindahan estetika (*visual bug*) dan menyulitkan pengguna perangkat mobile untuk menekan tombol aksi secara nyaman.
 
 ---
 
 ## BAB V: KESIMPULAN
 
 ### 5.1 Kesimpulan
-Dari praktikum Modul 10 ini, dapat disimpulkan bahwa **GitHub Issues** adalah alat yang sangat efektif dan mudah digunakan untuk manajemen pelacakan bug (*bug tracking*). Sistem ini membantu menyatukan proses pelaporan masalah dengan proses modifikasi kode secara terpadu.
+Dari praktikum Modul 10 ini, dapat disimpulkan bahwa **GitHub Issues** adalah alat yang sangat praktis dan efektif untuk merekam dan memantau siklus hidup bug secara transparan. Integrasi yang baik antara laporan masalah dan repositori kode mempermudah koordinasi perbaikan.
 
 ### 5.2 Manfaat Bug Tracking bagi Tim Pengembang
-* **Transparansi Kerja:** Seluruh tim mengetahui bug apa saja yang sedang aktif dan siapa yang bertanggung jawab menyelesaikannya.
-* **Mencegah Duplikasi Laporan:** Developer dapat melihat apakah suatu bug sudah pernah dilaporkan atau sedang diperbaiki oleh rekan setim.
-* **Perbaikan Lebih Cepat:** Format laporan bug yang terstandar (memiliki reproduksi, expected, dan actual result) mempercepat proses pencarian letak kesalahan kode.
+* **Transparansi Kerja:** Seluruh tim mengetahui status bug terkini dan prioritas perbaikan yang harus didahulukan.
+* **Format Terstandar:** Menghindari kebingungan antar developer karena setiap laporan bug memiliki langkah reproduksi yang jelas.
+* **Efisiensi Kolaborasi:** Mencegah pengerjaan berulang untuk bug yang sama.
 
 ---
 
-## LAMPIRAN: PANDUAN PENGAMBILAN SCREENSHOT UNTUK MAHASISWA
+## LAMPIRAN: BUKTI SCREENSHOT GITHUB ISSUES
 
-> 💡 **Petunjuk untuk Mahasiswa:**
-> Silakan buka repositori Anda di browser, buatlah ketiga Issue di atas secara manual di menu **Issues** repositori GitHub Anda, kemudian ambil screenshot pada bagian-bagian berikut untuk ditempelkan pada laporan fisik Anda:
->
-> 1. **Screenshot Halaman Repositori Utama:** Tunjukkan repositori `ide_photobooth_byganes` dengan tab **Issues** yang menyala.
-> 2. **Screenshot Halaman "New Issue" (Formulir Pengisian):** Saat Anda menyalin draf isi Issue di atas ke formulir GitHub.
-> 3. **Screenshot Issue yang Berhasil Terbuat (Detail View):** Tampilan setelah klik "Submit new issue" (menunjukkan ID issue `#1`, `#2`, atau `#3`).
-> 4. **Screenshot Daftar Issues (List View):** Tampilan tab **Issues** utama yang menunjukkan daftar ketiga bug yang berstatus **Open** dengan label berwarna merah `bug`.
+Berikut adalah bagian penempatan bukti dokumentasi screenshot proses pembuatan dan daftar isu pada GitHub:
+
+### 1. Screenshot Halaman Repositori Utama
+*(Menunjukkan repositori `ide_photobooth_byganes` dengan tab **Issues** yang menyala)*
+> **[TEMPELKAN SCREENSHOT REPOSITORI UTAMA DI SINI]**
+
+### 2. Screenshot Halaman Form "New Issue"
+*(Menunjukkan proses pengisian judul dan deskripsi bug pada formulir GitHub)*
+> **[TEMPELKAN SCREENSHOT FORM NEW ISSUE DI SINI]**
+
+### 3. Screenshot Issue yang Berhasil Terbuat (Detail View)
+*(Menunjukkan detail issue yang sudah sukses tersimpan di GitHub)*
+> **[TEMPELKAN SCREENSHOT ISSUE DETAIL DI SINI]**
+
+### 4. Screenshot Daftar Issues (List View)
+*(Menunjukkan tab Issues utama yang berisi daftar 3 isu dengan status **Open**)*
+> **[TEMPELKAN SCREENSHOT DAFTAR ISSUES DI SINI]**
